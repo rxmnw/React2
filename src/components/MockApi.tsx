@@ -128,8 +128,7 @@ const MockApi = () => {
                                 name='age'
                                 type='number'
                                 defaultValue={edit.age}
-                                required
-                            />
+                                required />
 
                             <button className='bg-blue-500 text-white p-2 rounded'>
                                 Save
@@ -137,8 +136,7 @@ const MockApi = () => {
 
                             <button
                                 type='button'
-                                onClick={() => setEdit(null)}
-                            >
+                                onClick={() => setEdit(null)}>
                                 Close
                             </button>
                         </form>

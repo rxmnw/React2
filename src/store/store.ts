@@ -1,5 +1,4 @@
  import axios from "axios";
-import { data } from "react-router";
 import { create } from "zustand";
 
 const API = 'https://6aaa8c3cff4dd5698b4eae6b.mockapi.io/data'
