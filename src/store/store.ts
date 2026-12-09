@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import usersSlice  from "../reducers/todo";
+import todosReducer from "../reducers/todo";
  
 export const store = configureStore({
   reducer: {
-    users: usersSlice,
+    todos: todosReducer,
   },
 });
 
