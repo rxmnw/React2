@@ -1,11 +1,10 @@
-
 import { configureStore } from "@reduxjs/toolkit";
-import todoReducer from "../reducers/todo";
-
+import usersSlice  from "../reducers/todo";
+ 
 export const store = configureStore({
-    reducer: {
-        todo: todoReducer,
-    },
+  reducer: {
+    users: usersSlice,
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;
