@@ -1,9 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { todoSlice } from '../reducers/todoList'
- 
+import todoSlice  from '../reducers/todoList'
+  
 export const store = configureStore({
   reducer: {
-todo : todoSlice
+ todo : todoSlice,
   }
 })
 
