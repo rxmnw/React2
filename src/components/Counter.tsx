@@ -189,15 +189,15 @@ const Home = () => {
      Save
    </button>
 
-   <button type="button" onClick={() => setOpenEditModal(false)} className="flex-1 rounded-lg bg-gray-200 py-3">
+   <button  type="button" onClick={() => setOpenEditModal(false)} className="flex-1 rounded-lg bg-gray-200 py-3">
      Cancel
    </button>
      </div>
    </form>
      </div>
    )}
-
-     </div>
+ 
+      </div>
     </div>
   )
 }

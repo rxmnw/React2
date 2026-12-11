@@ -6,19 +6,16 @@ const NotFound = () => {
   return (
     <div className="min-h-screen bg-[#09090f] flex items-center justify-center px-4 overflow-hidden relative">
 
-      {/* Background */}
-      <div className="absolute w-[400px] h-[400px] bg-purple-600/20 blur-[120px] rounded-full -top-20 -left-20"></div>
+       <div className="absolute w-[400px] h-[400px] bg-purple-600/20 blur-[120px] rounded-full -top-20 -left-20"></div>
       <div className="absolute w-[400px] h-[400px] bg-blue-600/20 blur-[120px] rounded-full -bottom-20 -right-20"></div>
 
       <div className="relative text-center max-w-xl w-full">
 
-        {/* 404 */}
-        <h1 className="text-[150px] md:text-[200px] font-black leading-none tracking-tighter bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+         <h1 className="text-[150px] md:text-[200px] font-black leading-none tracking-tighter bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
           404
         </h1>
 
-        {/* Content */}
-        <div className="mt-6 border border-white/10 bg-white/[0.04] backdrop-blur-xl rounded-3xl p-8 md:p-12 shadow-2xl">
+         <div className="mt-6 border border-white/10 bg-white/[0.04] backdrop-blur-xl rounded-3xl p-8 md:p-12 shadow-2xl">
 
           <div className="text-5xl mb-6">🚀</div>
 
