@@ -5,6 +5,7 @@ import { RouterProvider } from "react-router/dom";
 import Layout from './Layout/Layout';
 import Home from './components/Home';
 import Counter from './components/Counter';
+import NotFound from './NotFound';
 
  const App = () => {
   const router = createBrowserRouter([
@@ -22,6 +23,10 @@ import Counter from './components/Counter';
       }, 
     ]
   },
+  {
+    path : '*',
+    element : <NotFound/>
+  }
 ]);
    return (
      <div>
