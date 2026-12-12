@@ -23,6 +23,9 @@ export const useData = create((set, get) => ({
     })),
    addUser : (user) => set((state) => ({
     data : [...state.data, user]
+   })), 
+   editUser : (user) => set((state) => ({
+    data : state.data.map((e) => e.id == user.id ? user : e)
    }))
      
 
