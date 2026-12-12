@@ -1,32 +1,34 @@
-import { create } from "zustand";
+import { create } from 'zustand'
 
-export const useData = create((set, get) => ({
-    data : [
-        {
-            id : 1, 
-            name : 'Hojiakbar',
-            age : 17
-        },
-        {
-            id : 2, 
-            name : 'Abdullo',
-            age : 18
-        },
-        {
-            id : 3, 
-            name : 'Alisher',
-            age : 20
-        },
+type User = {
+    id: number
+    name: string
+}
+
+type Store = {
+    users: User[]
+    addUser: (user: User) => void
+    editUser: (user: User) => void
+    deleteUser: (id: number) => void
+}
+
+export const useZustand = create<Store>((set) => ({
+    users: [
+        { id: 1, name: 'Hojiakbar' },
+        { id: 2, name: 'Vali' }
     ],
-    deleteUser : (id) => set((state) => ({
-        data:state.data.filter(el => el.id!=id)
-    })),
-    addUser : (user) => set((state) => ({
-        data : [...state.data, user]
+
+    addUser: (user) => set((state) => ({
+        users: [...state.users, user]
     })),
 
-    editUser : (user) => set((state) => ({
-        data : state.data.map((el) => el.id == user.id ? user : el)
+    editUser: (user) => set((state) => ({
+        users: state.users.map((el) =>
+            el.id === user.id ? user : el
+        )
+    })),
+
+    deleteUser: (id) => set((state) => ({
+        users: state.users.filter((el) => el.id !== id)
     }))
-
 }))
