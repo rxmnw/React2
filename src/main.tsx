@@ -1,10 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { Provider as ReduxProvider } from 'react-redux'
+import { Provider as JotaiProvider } from 'jotai'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+import App from './App'
+import { store } from './store/store.redux'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+        <ReduxProvider store={store}>
+            <JotaiProvider>
+                <App />
+            </JotaiProvider>
+        </ReduxProvider>
+    </React.StrictMode>
 )
