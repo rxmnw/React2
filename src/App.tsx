@@ -37,8 +37,7 @@ const App = () => {
 
       <div className="max-w-6xl mx-auto">
 
-        {/* HEADER */}
-
+ 
         <div className="flex justify-between items-center mb-8">
 
           <h1 className="text-3xl font-bold text-slate-800">
@@ -54,8 +53,7 @@ const App = () => {
 
         </div>
 
-        {/* ADD MODAL */}
-
+ 
         {openAdd && (
 
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -169,8 +167,7 @@ const App = () => {
 
         )}
 
-        {/* TODO LIST */}
-
+ 
         {data?.data?.length === 0 && (
 
           <div className="bg-white rounded-2xl p-10 text-center shadow">
@@ -195,8 +192,7 @@ const App = () => {
 
               {editId === el.id ? (
 
-                /* EDIT FORM */
-
+ 
                 <form
                   onSubmit={async (e) => {
                     e.preventDefault()
@@ -283,8 +279,7 @@ const App = () => {
 
               ) : (
 
-                /* TODO INFORMATION */
-
+ 
                 <>
 
                   <div className="flex justify-between items-start gap-2">
@@ -341,8 +336,7 @@ const App = () => {
 
                   </div>
 
-                  {/* ACTIONS */}
-
+ 
                   <div className="flex flex-wrap gap-2">
 
                     <button
@@ -374,8 +368,7 @@ const App = () => {
 
                   </div>
 
-                  {/* IMAGES */}
-
+ 
                   {el.images.length > 0 && (
 
                     <div className="grid grid-cols-3 gap-2">
@@ -408,8 +401,7 @@ const App = () => {
 
                   )}
 
-                  {/* ADD IMAGES */}
-
+                  
                   <form
                     onSubmit={async (e) => {
                       e.preventDefault()
