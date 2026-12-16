@@ -16,15 +16,13 @@ export const todosApi = createApi({
 
   endpoints: (build) => ({
 
-    // GET ALL
-    getUsers: build.query<IUser, void>({
+     getUsers: build.query<IUser, void>({
       query: () => '',
 
       providesTags: ['Todos']
     }),
 
-    // GET BY ID
-    getTodoById: build.query<IData, number>({
+     getTodoById: build.query<IData, number>({
       query: (id) => `/${id}`,
 
       providesTags: (result, error, id) => [
@@ -32,8 +30,7 @@ export const todosApi = createApi({
       ]
     }),
 
-    // POST
-    addTodo: build.mutation<IData, IAdd>({
+     addTodo: build.mutation<IData, IAdd>({
       query: (data) => ({
         url: '',
         method: 'POST',
@@ -43,8 +40,7 @@ export const todosApi = createApi({
       invalidatesTags: ['Todos']
     }),
 
-    // PUT
-    editTodo: build.mutation<IData, IEdit>({
+     editTodo: build.mutation<IData, IEdit>({
       query: ({ id, data }) => ({
         url: `/${id}`,
         method: 'PUT',
@@ -54,8 +50,7 @@ export const todosApi = createApi({
       invalidatesTags: ['Todos']
     }),
 
-    // DELETE
-    deleteTodo: build.mutation<null, number>({
+     deleteTodo: build.mutation<null, number>({
       query: (id) => ({
         url: `/${id}`,
         method: 'DELETE'
@@ -64,8 +59,7 @@ export const todosApi = createApi({
       invalidatesTags: ['Todos']
     }),
 
-    // PATCH STATUS
-    changeStatus: build.mutation<IData, number>({
+     changeStatus: build.mutation<IData, number>({
       query: (id) => ({
         url: `/${id}/status`,
         method: 'PATCH'
@@ -74,8 +68,7 @@ export const todosApi = createApi({
       invalidatesTags: ['Todos']
     }),
 
-    // INFINITE QUERY
-    getFullTodo: build.infiniteQuery<IUser, void, number>({
+     getFullTodo: build.infiniteQuery<IUser, void, number>({
 
       infiniteQueryOptions: {
         initialPageParam: 1,
