@@ -13,8 +13,7 @@ import type { IData, IAdd } from './types/todoTypes'
 
 const App = () => {
 
-  // INFINITE QUERY
-  const {
+   const {
     data,
     isLoading,
     isFetchingNextPage,
@@ -22,14 +21,12 @@ const App = () => {
     fetchNextPage
   } = useGetFullTodoInfiniteQuery(undefined)
 
-  // MUTATIONS
-  const [addTodo] = useAddTodoMutation()
+   const [addTodo] = useAddTodoMutation()
   const [editTodo] = useEditTodoMutation()
   const [deleteTodo] = useDeleteTodoMutation()
   const [changeStatus] = useChangeStatusMutation()
 
-  // STATES
-  const [open, setOpen] = useState(false)
+   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<IData | null>(null)
 
   const [name, setName] = useState('')
@@ -39,11 +36,9 @@ const App = () => {
 
   const [saving, setSaving] = useState(false)
 
-  // INFINITE SCROLL REF
-  const bottomRef = useRef<HTMLDivElement>(null)
+   const bottomRef = useRef<HTMLDivElement>(null)
 
-  // OBSERVER
-  useEffect(() => {
+   useEffect(() => {
     const element = bottomRef.current
 
     if (!element) return
@@ -70,8 +65,7 @@ const App = () => {
 
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
-  // OPEN ADD MODAL
-  const handleOpenAdd = () => {
+   const handleOpenAdd = () => {
     setEditing(null)
     setName('')
     setDescription('')
@@ -80,8 +74,7 @@ const App = () => {
     setOpen(true)
   }
 
-  // OPEN EDIT MODAL
-  const handleOpenEdit = (el: IData) => {
+   const handleOpenEdit = (el: IData) => {
     setEditing(el)
     setName(el.name)
     setDescription(el.description)
@@ -90,8 +83,7 @@ const App = () => {
     setOpen(true)
   }
 
-  // CLOSE MODAL
-  const handleClose = () => {
+   const handleClose = () => {
     setOpen(false)
     setEditing(null)
     setName('')
@@ -100,8 +92,7 @@ const App = () => {
     setDueDate('')
   }
 
-  // ADD / EDIT
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     const newData: IAdd = {
@@ -133,8 +124,7 @@ const App = () => {
     }
   }
 
-  // DELETE
-  const handleDelete = async (id: number) => {
+   const handleDelete = async (id: number) => {
     try {
       await deleteTodo(id).unwrap()
     } catch (error) {
@@ -142,8 +132,7 @@ const App = () => {
     }
   }
 
-  // CHANGE STATUS
-  const handleStatus = async (id: number) => {
+   const handleStatus = async (id: number) => {
     try {
       await changeStatus(id).unwrap()
     } catch (error) {
@@ -164,8 +153,7 @@ const App = () => {
 
       <div className="max-w-5xl mx-auto">
 
-        {/* HEADER */}
-
+ 
         <div className="flex justify-between items-center mb-8">
 
           <div>
@@ -187,8 +175,7 @@ const App = () => {
 
         </div>
 
-        {/* TODO LIST */}
-
+ 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {data?.pages.map((page) =>
@@ -231,8 +218,7 @@ const App = () => {
                   <p>Owner: {el.owner?.name}</p>
                 </div>
 
-                {/* ACTIONS */}
-
+ 
                 <div className="flex flex-wrap gap-2 mt-5">
 
                   <button
